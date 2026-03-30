@@ -14,12 +14,7 @@ thiserror = "1.0"
 [target.'cfg(target_os = "windows")'.dependencies]
 winapi = { version = "0.3", features = ["winuser", "winbase", "minwindef", "errhandlingapi", "impl-default"] }
 
-# macOS
-[target.'cfg(target_os = "macos")'.dependencies]
-objc = "0.2"
-cocoa = "0.4"
-core-graphics = "0.8"
-
+# macOS - uses pbcopy/pbpaste and osascript
 # Linux - uses external tools (xclip/xsel/wl-clipboard, xdotool)
 [target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
 
