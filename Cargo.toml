@@ -1,0 +1,23 @@
+[workspace]
+members = [
+    "shared",
+    "core",
+    "platforms",
+    "network",
+    "config",
+    "mobile",
+]
+exclude = ["ui"]  # UI 使用 Tauri，独立 npm 工作空间
+
+resolver = "2"
+
+[workspace.dependencies]
+# 共享依赖（各子 crate 可引用）
+tokio = { version = "1.0", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.0", features = ["v4", "serde"] }
+thiserror = "1.0"
+tracing = "0.1"
+tracing-subscriber = "0.3"

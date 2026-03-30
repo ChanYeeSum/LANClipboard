@@ -1,0 +1,31 @@
+[package]
+name = "lanclipboard_jni"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "JNI bridge for lanclipboard Android app"
+
+[lib]
+name = "lanclipboard_jni"
+crate-type = ["cdylib"]
+
+[dependencies]
+jni = "0.21"
+tokio = { version = "1.0", features = ["rt-multi-thread", "sync", "time"] }
+shared = { path = "../shared" }
+core = { path = "../core" }
+network = { path = "../network" }
+platforms = { path = "../platforms", default-features = false }
+thiserror = "1.0"
+log = "0.4"
+tracing = "0.1"
+hostname = "0.4"
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = "0.13"
+
+[profile.release]
+lto = true
+opt-level = "z"  # optimize for size
+codegen-units = 1
+panic = "abort"

@@ -1,0 +1,39 @@
+# Rust
+/target/
+**/*.pdb
+**/*.rlib
+**/*.rmeta
+
+# Node
+node_modules/
+ui/dist/
+
+# Tauri
+ui/src-tauri/target/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.msi
+*.exe
+*.dmg
+*.app
+*.deb
+*.AppImage
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+.claude
+.spec-workflow

@@ -1,0 +1,23 @@
+[package]
+name = "core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Core business logic: clipboard, sync, input control, history, PRD tools"
+
+[dependencies]
+shared = { path = "../shared" }
+thiserror = "1.0"
+serde = { workspace = true }
+serde_json = "1.0"
+chrono = { workspace = true }
+uuid = { workspace = true }
+tokio = { version = "1.0", features = ["full"] }
+tracing = "0.1"
+rusqlite = { version = "0.30", features = ["bundled"] }
+rand = "0.8"  # for event_id generation
+
+[dev-dependencies]
+tempfile = "3.0"
+insta = "1.42"
+mockall = "0.12"

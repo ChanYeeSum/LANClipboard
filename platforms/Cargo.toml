@@ -1,0 +1,27 @@
+[package]
+name = "platforms"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Platform-specific clipboard and input injection implementations"
+
+[dependencies]
+shared = { path = "../shared" }
+core = { path = "../core" }  # for trait definitions
+thiserror = "1.0"
+
+# Windows
+[target.'cfg(target_os = "windows")'.dependencies]
+winapi = { version = "0.3", features = ["winuser", "winbase", "minwindef", "errhandlingapi", "impl-default"] }
+
+# macOS
+[target.'cfg(target_os = "macos")'.dependencies]
+objc = "0.2"
+cocoa = "0.4"
+core-graphics = "0.8"
+
+# Linux - uses external tools (xclip/xsel/wl-clipboard, xdotool)
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+
+[features]
+default = []
